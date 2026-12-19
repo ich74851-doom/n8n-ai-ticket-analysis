@@ -7,6 +7,10 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+### Added
+
+- Offline tests for the five risk factors, band thresholds and incomplete model responses.
+
 ## [1.0.0] - 2026-10-24
 
 First public release: a sanitized template of an Autotask + Claude ticket analysis

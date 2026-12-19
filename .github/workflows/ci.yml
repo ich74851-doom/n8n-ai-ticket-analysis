@@ -21,6 +21,9 @@ jobs:
         with:
           node-version: 20
 
+      - name: Test risk scoring
+        run: node --test
+
       - name: Workflow JSON is in sync with src/ and prompts/
         run: node scripts/build-workflow.mjs --check
 

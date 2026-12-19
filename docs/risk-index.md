@@ -82,6 +82,18 @@ a firmware update, a hardware refresh or an MFA rollout). Claude's
 `proactive_opportunities` list is shown next to the index in each client report. It is
 deliberately **not** part of the score, so the number stays explainable.
 
+## Edge cases
+
+When there were no previous tickets, the trend calculation divides by one.
+One current ticket contributes no trend points and two reach the 20-point cap.
+A missing list of recurring issues or vulnerabilities contributes no model
+evidence. An unrecognized severity contributes zero points. If the response
+is invalid JSON, the node sets `parseError` and still uses the ticket statistics.
+
+The score is rounded before choosing the band. Scores of 25, 50 and 75 enter
+Moderate, Elevated and High respectively. Run `node --test` for offline
+examples of these boundaries and the contribution of each factor.
+
 ## Limitations and tuning
 
 - Priority picklist values differ between Autotask instances. Set
